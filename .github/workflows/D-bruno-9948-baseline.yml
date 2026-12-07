@@ -1,0 +1,13 @@
+name: D Bruno baseline clipboard tests
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/common/setup-node-deps
+      - name: Run existing clipboard tests on unmodified PR head
+        run: npm test --workspace=packages/bruno-app -- --runInBand src/ui/RichTextEditor/extensions/EditorPlainTextCopy/index.spec.js
